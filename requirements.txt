@@ -4,3 +4,5 @@ flask-cors
 pyjwt
 pydantic
 passlib[bcrypt]
+google-generativeai
+python-dotenv
