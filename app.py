@@ -62,10 +62,10 @@ def generate_token(user_id):
 def health_check():
     return jsonify({'status': 'healthy'}), 200
 
-@app.route('/register', methods=['POST'])
+@app.route('/register', methods=['GET', 'POST'])
 def register():
     lang = get_lang()
-    data = request.json
+    data = request.get_json(silent=True) or request.args
     if not data or not data.get('email') or not data.get('password'):
         return jsonify({'error': get_message('error_email_required', lang)}), 400
     
@@ -89,10 +89,10 @@ def register():
         'user': user.to_dict()
     }), 201
 
-@app.route('/login', methods=['POST'])
+@app.route('/login', methods=['GET', 'POST'])
 def login():
     lang = get_lang()
-    data = request.json
+    data = request.get_json(silent=True) or request.args
     if not data or not data.get('email') or not data.get('password'):
         return jsonify({'error': get_message('error_email_required', lang)}), 400
     
